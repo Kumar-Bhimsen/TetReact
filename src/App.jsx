@@ -3,6 +3,8 @@ import AddOrder from './addOrder'
 import './App.css'
 import ItemDetails from './itemDetails'
 import OrderDetails from './orderDetails'
+import RoleMapping from './roleMapping'
+import RoleMappingDetails from './roleMappingDetails'
 
 const initialForm = {
   email: '',
@@ -285,6 +287,8 @@ function DashboardPage({ onLogout }) {
   const [editingUser, setEditingUser] = useState(null)
   const [orders, setOrders] = useState([])
   const [editingOrder, setEditingOrder] = useState(null)
+  const [roleMappings, setRoleMappings] = useState([])
+  const [editingRoleMapping, setEditingRoleMapping] = useState(null)
   const sidebarItems = [
     'Overview',
     'Analytics',
@@ -296,6 +300,8 @@ function DashboardPage({ onLogout }) {
     'Add/Edit Order',
     'Order Details',
     'Item Details',
+    'Role Mapping',
+    'Role Mapping Details',
   ]
 
   function saveUser(user) {
@@ -390,6 +396,54 @@ function DashboardPage({ onLogout }) {
     }
   }
 
+  function saveRoleMapping(roleMapping) {
+    if (editingRoleMapping) {
+      setRoleMappings((currentMappings) =>
+        currentMappings.map((currentMapping) =>
+          currentMapping.id === editingRoleMapping.id
+            ? {
+                ...roleMapping,
+                id: editingRoleMapping.id,
+              }
+            : currentMapping,
+        ),
+      )
+      setEditingRoleMapping(null)
+    } else {
+      setRoleMappings((currentMappings) => [
+        ...currentMappings,
+        {
+          ...roleMapping,
+          id: crypto.randomUUID(),
+        },
+      ])
+    }
+
+    setActiveSection('Role Mapping Details')
+  }
+
+  function editRoleMapping(roleMapping) {
+    setEditingRoleMapping(roleMapping)
+    setActiveSection('Role Mapping')
+  }
+
+  function startAddRoleMapping() {
+    setEditingRoleMapping(null)
+    setActiveSection('Role Mapping')
+  }
+
+  function deleteRoleMapping(roleMappingId) {
+    setRoleMappings((currentMappings) =>
+      currentMappings.filter(
+        (currentMapping) => currentMapping.id !== roleMappingId,
+      ),
+    )
+
+    if (editingRoleMapping?.id === roleMappingId) {
+      setEditingRoleMapping(null)
+    }
+  }
+
   return (
     <main className="dashboard-shell">
       <aside className="dashboard-sidebar" aria-label="Dashboard sidebar">
@@ -467,6 +521,19 @@ function DashboardPage({ onLogout }) {
           />
         ) : activeSection === 'Item Details' ? (
           <ItemDetails />
+        ) : activeSection === 'Role Mapping' ? (
+          <RoleMapping
+            key={editingRoleMapping?.id || 'new-role-mapping'}
+            editingMapping={editingRoleMapping}
+            onSaveRoleMapping={saveRoleMapping}
+          />
+        ) : activeSection === 'Role Mapping Details' ? (
+          <RoleMappingDetails
+            roleMappings={roleMappings}
+            onAddRoleMappingClick={startAddRoleMapping}
+            onEditRoleMapping={editRoleMapping}
+            onDeleteRoleMapping={deleteRoleMapping}
+          />
         ) : (
           <>
             <section className="module-grid" aria-label="Module details">

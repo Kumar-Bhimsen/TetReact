@@ -774,6 +774,10 @@
   min-width: 1120px;
 }
 
+.role-mapping-table {
+  min-width: 820px;
+}
+
 .user-table th,
 .user-table td {
   border-bottom: 1px solid #e2e8f0;
