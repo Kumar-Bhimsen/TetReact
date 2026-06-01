@@ -204,7 +204,7 @@ function LoginPage({ onLoginSuccess }) {
       <section className="login-panel" aria-labelledby="login-title">
         <div className="login-copy">
           <p className="eyebrow">Secure access</p>
-          <h1 id="login-title">Welcome back</h1>
+          <h1 id="login-title">Welcome back Bhimsen</h1>
           <p>
             Sign in to continue to your dashboard. The form checks for a valid
             email and a password with at least eight characters, including a
